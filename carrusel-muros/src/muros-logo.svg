@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300">
+  <!-- Recreación del logo de Muros Gym Fitness a partir de la remera (reemplazar por el archivo oficial cuando esté) -->
+  <style>
+    .w{fill:#ffffff}
+    .t1{font-family:'Montserrat',sans-serif;font-weight:900;font-size:126px;letter-spacing:-3px}
+    .t2{font-family:'Montserrat',sans-serif;font-weight:700;font-size:52px;letter-spacing:1px}
+  </style>
+  <!-- arco: fino a la izquierda, grueso al llegar a la pelota -->
+  <path class="w" d="M30 120 C140 66 270 44 360 48 L364 80 C275 76 150 92 30 120 Z"/>
+  <!-- pelota -->
+  <circle class="w" cx="394" cy="62" r="36"/>
+  <!-- cola que cae a la derecha -->
+  <path class="w" d="M428 46 C500 66 512 150 486 206 C490 150 476 106 424 90 Z"/>
+  <text class="w t1" x="22" y="214">muros</text>
+  <text class="w t2" x="26" y="276">gymfitness</text>
+</svg>

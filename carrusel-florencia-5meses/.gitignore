@@ -1,0 +1,5 @@
+# Fotos y video de alumnos: no se suben al repo público sin su consentimiento
+src/fotos/
+slide-*.png
+slide-*.mp4
+src/overlay.png

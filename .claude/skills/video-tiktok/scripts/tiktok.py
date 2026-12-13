@@ -640,7 +640,7 @@ def cmd_render(args):
 
     segs = keep_segments(words, info["duration"], not args.no_cut, args.max_pause, args.pad)
     if args.trim_silence and not args.no_cut:
-        segs = subtract_silences(segs, silence_ranges(video, args.max_pause), args.pad)
+        segs = subtract_silences(segs, silence_ranges(video, args.max_pause, args.silence_db), args.pad)
     mutes = mute_ranges(words, args.pad)
 
     ass_name = None
@@ -738,6 +738,8 @@ def main():
     r.add_argument("--logo", help="PNG (idealmente transparente) que va arriba a la derecha")
     r.add_argument("--hook", help="título gancho arriba al inicio; `|` corta la línea")
     r.add_argument("--hook-dur", type=float, default=3.0, help="segundos que se ve el título gancho")
+    r.add_argument("--silence-db", type=float, default=-38,
+                   help="umbral de silencio para --trim-silence; bajalo (p. ej. -45) si se comen finales suaves")
     r.add_argument("--trim-silence", action="store_true",
                    help="cortar también los silencios detectados en el audio (pausas más cortas)")
     r.add_argument("--enhance", action="store_true",

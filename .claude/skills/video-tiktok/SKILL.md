@@ -82,7 +82,7 @@ zooms y sonidos en `fx.json`, `--music auto` y `--enhance`.
 
 Whisper a veces estira palabras sobre los silencios, así que algunas pausas no se ven en la
 transcripción. Si el usuario pide pausas más cortas: `render ... --trim-silence --max-pause 0.3 --pad 0.12`
-(corta también los silencios que detecta en el audio, a -38 dB). Después volver a transcribir el
+(corta también los silencios que detecta en el audio, a -38 dB; si se come finales dichos suaves, agregar `--silence-db -46`). Después volver a transcribir el
 resultado y comparar con la transcripción original para confirmar que no se comió finales de palabra;
 si pasa, subir `--pad`.
 

@@ -13,25 +13,25 @@ ANTON=lambda sz: ImageFont.truetype(os.path.join(fd,"anton-latin-400-normal.woff
 OSW=lambda sz,w=700: ImageFont.truetype(os.path.join(fd,f"oswald-latin-{w}-normal.woff"),sz)
 
 src=Image.open(os.path.join(here,"fotos","arbol-navidad-pesas.jpg")).convert("RGB")
-sc=max(W/src.width,H/src.height); bgp=src.resize((round(src.width*sc),round(src.height*sc)),Image.LANCZOS)
-ox=(bgp.width-W)//2; oy=0
-img=bgp.crop((ox,oy,ox+W,oy+H)).convert("RGBA")
-g0=B-640   # copy block starts here; photo fades to dark below it
-ov=Image.new("RGBA",(W,H)); od=ImageDraw.Draw(ov)
-for y in range(H):
-    a=int(170*max(0,1-(y-T)/260)) if y<T+260 else 0
-    if y>g0: a=max(a,int(235*min(1,(y-g0)/300)))
-    od.line([(0,y),(W,y)],fill=BG+(a,))
-img=Image.alpha_composite(img,ov)
+# blurred, darkened copy fills the canvas; the whole photo (tree, star and gifts) sits on top, uncropped
+sc=max(W/src.width,H/src.height); bg=src.resize((round(src.width*sc),round(src.height*sc)),Image.LANCZOS)
+ox=(bg.width-W)//2; bg=bg.crop((ox,0,ox+W,H)).filter(ImageFilter.GaussianBlur(30))
+img=Image.alpha_composite(bg.convert("RGBA"),Image.new("RGBA",(W,H),BG+(150,)))
+TOP=60 if STORY else 0; PH=(B-500)-TOP   # story: the photo may run under the top bar, only text must stay clear          # photo area ends where the copy begins
+fg=src.resize((round(src.width*PH/src.height),PH),Image.LANCZOS)
+fx=(W-fg.width)//2
+mask=Image.new("L",fg.size,255); md=ImageDraw.Draw(mask)
+for i in range(50):   # soft side edges
+    v=int(255*i/50); md.line([(i,0),(i,PH)],fill=v); md.line([(fg.width-1-i,0),(fg.width-1-i,PH)],fill=v)
+for i in range(120):  # and a soft bottom edge into the copy
+    md.line([(0,PH-1-i),(fg.width,PH-1-i)],fill=min(255,int(255*i/120)))
+img.paste(fg,(fx,TOP),mask)
 logo=Image.open(os.path.join(here,"logo-muros.png")).convert("RGBA")
-logo.thumbnail((300,170),Image.LANCZOS)
-lx,ly=(W-logo.width)//2,T+28
-halo=Image.new("RGBA",(W,H)); ImageDraw.Draw(halo).ellipse((lx-60,ly-40,lx+logo.width+60,ly+logo.height+40),fill=BG+(190,))
-img=Image.alpha_composite(img,halo.filter(ImageFilter.GaussianBlur(30)))
-img.alpha_composite(logo,(lx,ly))
+logo.thumbnail((200,115),Image.LANCZOS)
+img.alpha_composite(logo,(28,T+28))   # in the blurred margin, clear of the tree
 d=ImageDraw.Draw(img)
 
-y=B-470
+y=B-425
 d.text((W//2,y),"HORARIOS DE FIESTAS",font=ANTON(104),fill="white",anchor="mm")
 f=ANTON(78)
 for i,(day,date) in enumerate([("JUEVES","24/12"),("JUEVES","31/12")]):

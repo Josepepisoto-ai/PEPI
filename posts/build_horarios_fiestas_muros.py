@@ -5,6 +5,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import os, sys
 here=os.path.dirname(os.path.abspath(__file__))
 STORY="story" in sys.argv[1:]
+NOEL="noel" in sys.argv[1:]   # python build_horarios_fiestas_muros.py noel [story] -> Santa photo version
 W,H=(1080,1920) if STORY else (1080,1350)
 T,B=(250,1540) if STORY else (0,1350)   # story safe zones
 Y=(249,235,30); K=(14,10,6); BG=(20,12,6)
@@ -12,7 +13,7 @@ fd=os.path.join(here,"fonts")
 ANTON=lambda sz: ImageFont.truetype(os.path.join(fd,"anton-latin-400-normal.woff"),sz)
 OSW=lambda sz,w=700: ImageFont.truetype(os.path.join(fd,f"oswald-latin-{w}-normal.woff"),sz)
 
-src=Image.open(os.path.join(here,"fotos","arbol-navidad-pesas.jpg")).convert("RGB")
+src=Image.open(os.path.join(here,"fotos","papa-noel-gym.webp" if NOEL else "arbol-navidad-pesas.jpg")).convert("RGB")
 # blurred, darkened copy fills the canvas; the whole photo (tree, star and gifts) sits on top, uncropped
 sc=max(W/src.width,H/src.height); bg=src.resize((round(src.width*sc),round(src.height*sc)),Image.LANCZOS)
 ox=(bg.width-W)//2; bg=bg.crop((ox,0,ox+W,H)).filter(ImageFilter.GaussianBlur(30))
@@ -41,4 +42,4 @@ for i,(day,date) in enumerate([("JUEVES","24/12"),("JUEVES","31/12")]):
     d.text((cx,yy+100),date,font=f,fill=K,anchor="mm")
 d.text((W//2,y+300),"DE 7:00 A 13:00 HS",font=ANTON(112),fill=Y,anchor="mm")
 d.text((W//2,y+395),"WHATSAPP 3489 588703  ·  AV. MITRE 926",font=OSW(38),fill="white",anchor="mm")
-img.convert("RGB").save(os.path.join(here,"horarios-fiestas-muros-historia.png" if STORY else "horarios-fiestas-muros.png"),quality=95)
+img.convert("RGB").save(os.path.join(here,("horarios-fiestas-noel" if NOEL else "horarios-fiestas-muros")+("-historia.png" if STORY else ".png")),quality=95)

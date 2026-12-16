@@ -18,7 +18,8 @@ src=Image.open(os.path.join(here,"fotos","papa-noel-gym.webp" if NOEL else "arbo
 sc=max(W/src.width,H/src.height); bg=src.resize((round(src.width*sc),round(src.height*sc)),Image.LANCZOS)
 ox=(bg.width-W)//2; bg=bg.crop((ox,0,ox+W,H)).filter(ImageFilter.GaussianBlur(30))
 img=Image.alpha_composite(bg.convert("RGBA"),Image.new("RGBA",(W,H),BG+(150,)))
-TOP=60 if STORY else 0; PH=(B-500)-TOP   # story: the photo may run under the top bar, only text must stay clear          # photo area ends where the copy begins
+if not NOEL: src=src.crop((40,10,990,1420))   # tight on the tree, drop the light curtains, so it can be bigger
+TOP=60 if STORY else 0; PH=(B-(420 if not NOEL else 500))-TOP   # story: the photo may run under the top bar, only text must stay clear          # photo area ends where the copy begins
 fg=src.resize((round(src.width*PH/src.height),PH),Image.LANCZOS)
 fx=(W-fg.width)//2
 mask=Image.new("L",fg.size,255); md=ImageDraw.Draw(mask)
@@ -32,14 +33,15 @@ logo.thumbnail((200,115),Image.LANCZOS)
 img.alpha_composite(logo,(28,T+28))   # in the blurred margin, clear of the tree
 d=ImageDraw.Draw(img)
 
-y=B-425
-d.text((W//2,y),"HORARIOS DE FIESTAS",font=ANTON(104),fill="white",anchor="mm")
-f=ANTON(78)
+C=not NOEL   # compact copy block for the tree version, to give the tree more room
+y=B-(370 if C else 425)
+d.text((W//2,y),"HORARIOS DE FIESTAS",font=ANTON(92 if C else 104),fill="white",anchor="mm")
+f=ANTON(68 if C else 78)
 for i,(day,date) in enumerate([("JUEVES","24/12"),("JUEVES","31/12")]):
-    cx=W//2+(-250 if i==0 else 250); yy=y+75
-    d.rounded_rectangle((cx-225,yy,cx+225,yy+150),radius=22,fill=Y)
-    d.text((cx,yy+40),day,font=OSW(40),fill=K,anchor="mm")
-    d.text((cx,yy+100),date,font=f,fill=K,anchor="mm")
-d.text((W//2,y+300),"DE 7:00 A 13:00 HS",font=ANTON(112),fill=Y,anchor="mm")
-d.text((W//2,y+395),"WHATSAPP 3489 588703  ·  AV. MITRE 926",font=OSW(38),fill="white",anchor="mm")
+    cx=W//2+(-250 if i==0 else 250); yy=y+(62 if C else 75); bh=130 if C else 150
+    d.rounded_rectangle((cx-225,yy,cx+225,yy+bh),radius=22,fill=Y)
+    d.text((cx,yy+(34 if C else 40)),day,font=OSW(36 if C else 40),fill=K,anchor="mm")
+    d.text((cx,yy+(88 if C else 100)),date,font=f,fill=K,anchor="mm")
+d.text((W//2,y+(262 if C else 300)),"DE 7:00 A 13:00 HS",font=ANTON(100 if C else 112),fill=Y,anchor="mm")
+d.text((W//2,y+(345 if C else 395)),"WHATSAPP 3489 588703  ·  AV. MITRE 926",font=OSW(38),fill="white",anchor="mm")
 img.convert("RGB").save(os.path.join(here,("horarios-fiestas-noel" if NOEL else "horarios-fiestas-muros")+("-historia.png" if STORY else ".png")),quality=95)

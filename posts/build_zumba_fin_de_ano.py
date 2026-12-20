@@ -39,7 +39,7 @@ d.text((W-60,ty+100),"DE ZUMBA",font=ANTON(128),fill=Y,anchor="ra")
 g=Image.open(os.path.join(here,"fotos","gaby-zumba-recorte.png")).convert("RGBA")
 a=g.split()[3].filter(ImageFilter.GaussianBlur(1)); g.putalpha(a)
 g=g.crop(g.getbbox())
-gtop=ty+(265 if STORY else 235); gh=(B-250)-gtop   # Gaby fills the space between the title and the info block
+gtop=ty+(265 if STORY else 235); gh=(B-290)-gtop   # Gaby fills the space between the title and the info block
 g=g.resize((round(g.width*gh/g.height),gh),Image.LANCZOS)
 gx=(W-g.width)//2+20; gy=gtop
 glow=Image.new("RGBA",(W,H)); glow.paste((255,190,80,200),(gx,gy),g.split()[3])
@@ -52,10 +52,11 @@ bb=bb.rotate(8,expand=True,resample=Image.BICUBIC)
 img.alpha_composite(bb,(40,gy+40))
 
 # bottom info, over a dark fade
-fade=Image.new("RGBA",(W,H)); fd_=ImageDraw.Draw(fade); f0=B-300
+fade=Image.new("RGBA",(W,H)); fd_=ImageDraw.Draw(fade); f0=B-340
 for y in range(f0,H): fd_.line([(0,y),(W,y)],fill=BG+(int(235*min(1,(y-f0)/150)),))
 img=Image.alpha_composite(img,fade); d=ImageDraw.Draw(img)
-d.text((W//2,B-215),"¡CERRAMOS EL 2026 BAILANDO!",font=OSW(46),fill="white",anchor="mm")
-d.text((W//2,B-135),"JUEVES 31/12 · 9:00 HS",font=ANTON(96),fill=Y,anchor="mm")
-d.text((W//2,B-55),"CON LA PROFE GABY · MUROS GYM FITNESS · AV. MITRE 926",font=OSW(32),fill="white",anchor="mm")
+d.text((W//2,B-255),"¡CERRAMOS EL 2026 BAILANDO!",font=OSW(46),fill="white",anchor="mm")
+d.text((W//2,B-178),"JUEVES 31/12 · 9:00 HS",font=ANTON(96),fill=Y,anchor="mm")
+d.text((W//2,B-100),"WHATSAPP GABY 3489 652198",font=OSW(44),fill=Y,anchor="mm")
+d.text((W//2,B-42),"CON LA PROFE GABY · MUROS GYM FITNESS · AV. MITRE 926",font=OSW(32),fill="white",anchor="mm")
 img.convert("RGB").save(os.path.join(here,"zumba-fin-de-ano-historia.png" if STORY else "zumba-fin-de-ano.png"),quality=95)

@@ -1,4 +1,4 @@
-"""Muros Christmas / New Year thank-you card, with kettlebell ornaments.
+"""Muros Christmas greeting card, with kettlebell ornaments.
 python build_navidad_muros.py        -> 1080x1350
 python build_navidad_muros.py story  -> 1080x1920"""
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -55,13 +55,13 @@ def kettlebell(cx,cy,r,body,text_col,day):
 
 r=140
 kettlebell(290,T+(450 if not STORY else 500),r,Y,BG,"24")
-kettlebell(790,T+(510 if not STORY else 560),r,WHITE,BG,"31")
+kettlebell(790,T+(510 if not STORY else 560),r,WHITE,BG,"25")
 
 y=T+(790 if not STORY else 850)
-d.text((W//2,y),"¡Gracias!",font=SCRIPT(190),fill=Y,anchor="mm")
-lines=["por elegirnos, por entrenar con nosotros","y por seguir creciendo juntos."]
+d.text((W//2,y),"¡Feliz Navidad!",font=SCRIPT(160),fill=Y,anchor="mm")
+lines=["Gracias por elegirnos y por entrenar con nosotros.","Que esta Navidad llegue llena de abrazos."]
 for i,l in enumerate(lines): d.text((W//2,y+140+i*58),l,font=OSW(46,500),fill=WHITE,anchor="mm")
-d.text((W//2,y+300),"FELIZ NAVIDAD Y UN 2027 LLENO DE OBJETIVOS CUMPLIDOS",font=OSW(36),fill=Y,anchor="mm")
+d.text((W//2,y+300),"¡QUE LA DISFRUTES CON LOS QUE MÁS QUERÉS!",font=OSW(36),fill=Y,anchor="mm")
 
 logo=Image.open(os.path.join(here,"logo-muros.png")).convert("RGBA"); logo.thumbnail((200,115),Image.LANCZOS)
 fy=B-(70 if STORY else 150)   # story: logo sits just above the bottom safe zone

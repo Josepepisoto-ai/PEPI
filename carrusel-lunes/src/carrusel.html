@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0b0e; --gold:#d9b25f; --gold-l:#f1d79a; --gold-d:#9c7a35;
+    --ink:#f4efe4; --muted:#8f897d; --grey:#bdb6a8; --line:rgba(217,178,95,.3);
+    --cream:#f5efe3; --cream-ink:#17181c; --cream-muted:#6f685c; --cream-gold:#9a7425;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#000;font-family:'Montserrat',sans-serif;color:var(--ink)}
+  .slide{width:1080px;height:1350px;position:relative;overflow:hidden;
+    background:radial-gradient(ellipse 85% 55% at 50% 42%, #1a1b21 0%, var(--bg) 72%);
+    padding:130px 96px 170px;display:flex;flex-direction:column}
+  .slide::before{content:"";position:absolute;inset:36px;border:1.5px solid var(--line);pointer-events:none}
+  .light{background:var(--cream);color:var(--cream-ink)}
+  .light::before{border-color:rgba(154,116,37,.35)}
+  .gold{background:linear-gradient(180deg,var(--gold-l) 0%,var(--gold) 45%,var(--gold-d) 100%);
+        -webkit-background-clip:text;background-clip:text;color:transparent}
+  .light .gold{background:none;color:var(--cream-gold)}
+  .serif{font-family:'Playfair Display',serif;font-style:italic;font-weight:700}
+
+  .brand{position:absolute;bottom:58px;left:84px;right:84px;display:flex;align-items:center;gap:16px;
+         font-weight:700;font-size:21px;letter-spacing:5px;color:var(--grey)}
+  .brand img{height:58px}
+  .brand small{font-weight:500;letter-spacing:4px;color:var(--muted)}
+  .light .brand{color:var(--cream-ink)} .light .brand small{color:var(--cream-muted)}
+  .swipe{position:absolute;bottom:72px;right:84px;font-weight:700;font-size:22px;letter-spacing:4px;color:var(--gold)}
+  .light .swipe{color:var(--cream-gold)}
+  .num{position:absolute;top:70px;right:84px;font-weight:600;font-size:22px;letter-spacing:4px;color:var(--muted)}
+  .light .num{color:var(--cream-muted)}
+
+  /* reloj */
+  .clockrow{display:flex;align-items:center;gap:40px}
+  .hour{font-weight:900;font-size:230px;line-height:.82;letter-spacing:-10px}
+  .timeline{position:absolute;left:96px;right:96px;bottom:150px;height:6px;border-radius:3px;background:#26272d}
+  .timeline i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,var(--gold-d),var(--gold-l))}
+  .timeline b{position:absolute;top:-9px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:var(--gold-l);box-shadow:0 0 0 8px rgba(217,178,95,.2)}
+  .tl-labels{position:absolute;left:96px;right:96px;bottom:176px;display:flex;justify-content:space-between;
+             font-weight:600;font-size:20px;letter-spacing:3px;color:var(--muted)}
+  .phrase{font-weight:800;font-size:76px;line-height:1.1;letter-spacing:-1px;margin-top:90px}
+  .soft{font-weight:500;color:var(--grey)}
+  .light .soft{color:var(--cream-muted)}
+
+  .kicker{font-weight:700;font-size:26px;letter-spacing:8px;color:var(--gold);text-transform:uppercase;margin-bottom:28px}
+  .light .kicker{color:var(--cream-gold)}
+  .rule{width:110px;height:5px;background:var(--gold);margin:56px 0}
+  .light .rule{background:var(--cream-gold)}
+
+  .item{display:flex;gap:34px;align-items:flex-start;padding:24px 0;border-bottom:2px solid rgba(154,116,37,.22)}
+  .item:last-child{border-bottom:none}
+  .item .n{flex:none;width:96px;height:96px;border-radius:50%;background:var(--cream-ink);color:var(--gold-l);
+           display:flex;align-items:center;justify-content:center;font-weight:900;font-size:48px}
+  .item h3{font-weight:800;font-size:46px;line-height:1.12;margin-bottom:10px}
+  .item h3 span{color:var(--cream-gold)}
+  .item p{font-weight:500;font-size:33px;line-height:1.35;color:var(--cream-muted)}
+
+  .pill{display:inline-block;background:linear-gradient(180deg,var(--gold-l),var(--gold));color:#141414;border-radius:999px;
+        padding:26px 60px;font-weight:900;font-size:42px;letter-spacing:2px;margin-top:50px;box-shadow:0 18px 50px rgba(217,178,95,.25)}
+  .center{align-items:center;justify-content:center;text-align:center}
+  .topphoto{position:absolute;left:0;right:0;top:0;height:640px;overflow:hidden}
+  .topphoto img{width:100%;height:100%;object-fit:cover}
+  .topphoto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,14,.1) 0%,rgba(10,11,14,0) 50%,#0f1014 100%)}
+  .inset{position:absolute;right:84px;top:450px;width:380px;height:254px;border-radius:16px;overflow:hidden;
+         border:3px solid var(--gold);box-shadow:0 24px 60px rgba(0,0,0,.6);transform:rotate(3deg);z-index:2}
+  .inset img{width:100%;height:100%;object-fit:cover}
+  .photoslide{justify-content:flex-end !important;padding-bottom:250px !important}
+  .photoslide .clockrow,.photoslide .phrase{position:relative;z-index:1}
+  .photoslide .hour{font-size:180px}
+  .photoslide .phrase{margin-top:50px}
+  .band{height:330px;margin:-30px 0 34px;border-radius:18px;overflow:hidden}
+  .band img{width:100%;height:100%;object-fit:cover}
+  .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,14,.1) 0%,rgba(10,11,14,0) 35%,rgba(10,11,14,.6) 60%,rgba(10,11,14,.96) 82%)}
+  .over{position:absolute;left:96px;right:96px;bottom:150px;z-index:3}
+  .ybox{display:inline-block;background:#f5d000;color:#141414;font-weight:900;padding:6px 22px;border-radius:10px;transform:rotate(-1.5deg)}
+  .calgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;width:100%;margin-top:50px}
+  .cal{border-radius:16px;overflow:hidden;background:#f4efe4;position:relative}
+  .cal b{display:block;background:#1d1e23;color:#fff;font-weight:800;font-size:24px;letter-spacing:3px;padding:10px 0;text-align:center}
+  .cal span{display:block;color:#17181c;font-weight:900;font-size:46px;padding:14px 0;text-align:center}
+  .cal.x::after{content:"";position:absolute;left:8%;right:8%;top:62%;height:9px;background:#e53935;transform:rotate(-14deg);border-radius:5px}
+  .cal.x::before{content:"";position:absolute;left:8%;right:8%;top:62%;height:9px;background:#e53935;transform:rotate(14deg);border-radius:5px}
+  .loop{position:relative;width:740px;height:680px;margin-top:50px;transform:scale(1.12);transform-origin:top center}
+  .loop .node{position:absolute;width:270px;padding:24px 10px;border-radius:20px;background:#15161b;border:2px solid rgba(217,178,95,.4);
+              text-align:center;font-weight:800;font-size:36px;line-height:1.15}
+  .loop .node.g{background:linear-gradient(180deg,var(--gold-l),var(--gold));color:#141414;border-color:transparent}
+  .loop svg{position:absolute;inset:0}
+  .wk{display:flex;gap:12px;width:100%;margin-top:50px}
+  .wk div{flex:1;border-radius:16px;padding:22px 0;text-align:center;font-weight:900;font-size:40px;border:2px solid #2c2d33;color:var(--muted);position:relative}
+  .wk small{display:block;font-size:17px;font-weight:800;letter-spacing:2px;margin-top:8px}
+  .wk .go{background:linear-gradient(180deg,var(--gold-l),var(--gold));color:#141414;border-color:transparent}
+  .wk .no{border-color:#e53935;color:#e53935}
+</style>
+</head>
+<body>
+
+<!-- 1 · PORTADA -->
+<section class="slide" style="padding:0">
+  <img class="photo" src="fotos/jose-portada.jpg" style="object-position:50% 20%">
+  <div class="shade"></div>
+  <div class="over">
+    <div class="phrase" style="margin-top:0;font-size:52px">Si este año dijiste</div>
+    <div style="margin:18px 0"><span class="ybox" style="font-size:70px;white-space:nowrap">"EL LUNES EMPIEZO"</span></div>
+    <div class="phrase" style="margin-top:0;font-size:52px">más de <span class="gold">10 veces…</span></div>
+    <div class="soft" style="font-size:36px;margin-top:20px">este carrusel es para vos.</div>
+  </div>
+  <div class="brand"><img src="logo.png">JOSE E. SOTO <small>· PERSONAL TRAINER</small></div>
+  <div class="swipe">DESLIZÁ →</div>
+</section>
+
+
+<!-- 2 · SI EMPEZÁS CADA LUNES -->
+<section class="slide center">
+  <div class="num">02 / 09</div>
+  <div><span class="ybox" style="font-size:54px;white-space:nowrap;transform:none">SI EMPEZÁS CADA LUNES…</span></div>
+  <div class="wk">
+    <div class="go">L<small>HOY<br>EMPIEZO</small></div>
+    <div>M<small>&nbsp;<br>&nbsp;</small></div>
+    <div class="no">M<small>YA LO<br>DEJASTE</small></div>
+    <div>J<small>&nbsp;<br>&nbsp;</small></div>
+    <div>V<small>&nbsp;<br>&nbsp;</small></div>
+    <div>S<small>&nbsp;<br>&nbsp;</small></div>
+    <div>D<small>&nbsp;<br>&nbsp;</small></div>
+  </div>
+  <div class="phrase" style="margin-top:60px;font-size:54px">…y el miércoles<br>ya lo dejaste,</div>
+  <div class="phrase" style="margin-top:30px;font-size:80px"><span class="gold">el cuerpo<br>se queda igual.</span></div>
+  <div class="soft" style="font-size:40px;margin-top:34px">Y no es falta de voluntad.</div>
+  <div class="brand"><img src="logo.png">JOSE E. SOTO <small>· PERSONAL TRAINER</small></div>
+</section>
+
+<!-- 2 · TUS LUNES -->
+<section class="slide center">
+  <div class="num">03 / 09</div>
+  <div class="kicker">Tus lunes de 2026</div>
+  <div class="calgrid"><div class="cal x"><b>ENE</b><span>LUN</span></div><div class="cal "><b>FEB</b><span>LUN</span></div><div class="cal x"><b>MAR</b><span>LUN</span></div><div class="cal x"><b>ABR</b><span>LUN</span></div><div class="cal "><b>MAY</b><span>LUN</span></div><div class="cal x"><b>JUN</b><span>LUN</span></div><div class="cal "><b>JUL</b><span>LUN</span></div><div class="cal "><b>AGO</b><span>LUN</span></div><div class="cal x"><b>SEP</b><span>LUN</span></div><div class="cal x"><b>OCT</b><span>LUN</span></div><div class="cal x"><b>NOV</b><span>LUN</span></div><div class="cal "><b>DIC</b><span>LUN</span></div></div>
+  <div class="phrase" style="margin-top:60px;font-size:50px">Empezaste en enero. En marzo.<br>En septiembre.<br><span class="gold">Después del verano.</span></div>
+  <div class="brand"><img src="logo.png">JOSE E. SOTO <small>· PERSONAL TRAINER</small></div>
+</section>
+
+<!-- 3 · EL CÍRCULO -->
+<section class="slide center">
+  <div class="num">04 / 09</div>
+  <div class="phrase" style="margin-top:0;font-size:64px">Y siempre hiciste<br><span class="gold">lo mismo.</span></div>
+  <div class="loop">
+    <svg viewBox="0 0 700 620"><defs><marker id="ar" markerWidth="12" markerHeight="12" refX="6" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 Z" fill="#d9b25f"/></marker></defs>
+      <g fill="none" stroke="#d9b25f" stroke-width="4" marker-end="url(#ar)">
+        <path d="M480 95 Q600 130 590 250"/><path d="M560 420 Q540 520 440 540"/><path d="M250 545 Q130 520 115 420"/><path d="M110 240 Q110 120 215 95"/>
+      </g></svg>
+    <div class="node g" style="left:225px;top:40px">"El lunes<br>empiezo"</div>
+    <div class="node" style="left:450px;top:270px">Arrancás<br>con todo</div>
+    <div class="node" style="left:225px;top:490px">Algo<br>se cruza</div>
+    <div class="node" style="left:0;top:270px">Lo dejás<br>y aparece la culpa</div>
+  </div>
+  <div class="brand"><img src="logo.png">JOSE E. SOTO <small>· PERSONAL TRAINER</small></div>
+</section>
+
+<!-- 4 · LA CULPA -->
+<section class="slide light center">
+  <div class="num">05 / 09</div>
+  <div class="phrase" style="margin-top:0;font-size:68px">Y cada vez que lo dejás,</div>
+  <div class="phrase" style="margin-top:40px;font-size:96px">la culpa pesa<br><span class="gold serif">más que los kilos.</span></div>
+  <div class="brand"><img src="logo.png">JOSE E. SOTO <small>· PERSONAL TRAINER</small></div>
+</section>
+
+<!-- 5 · NO FUISTE VOS -->
+<section class="slide" style="padding:0">
+  <img class="photo" src="fotos/jose-dedo.jpg" style="object-position:50% 20%">
+  <div class="shade"></div>
+  <div class="over">
+    <div class="phrase" style="margin-top:0;font-size:58px">¿Sabés qué?</div>
+    <div class="phrase" style="margin-top:16px;font-size:80px">El problema<br><span class="gold">nunca fuiste vos.</span></div>
+  </div>
+  <div class="brand"><img src="logo.png">JOSE E. SOTO <small>· PERSONAL TRAINER</small></div>
+</section>
+
+<!-- 6 · VOLUNTAD vs PLAN -->
+<section class="slide center">
+  <div class="num">07 / 09</div>
+  <div class="phrase" style="margin-top:0;font-size:60px">No te falta</div>
+  <div style="margin-top:20px"><span class="ybox" style="font-size:60px;white-space:nowrap;text-decoration:line-through;text-decoration-thickness:7px">FUERZA DE VOLUNTAD</span></div>
+  <div class="rule" style="margin:70px auto"></div>
+  <div class="phrase" style="margin-top:0;font-size:84px">Te falta <span class="gold">un plan</span></div>
+  <div class="phrase serif gold" style="margin-top:16px;font-size:62px;letter-spacing:0">que encaje en tu vida real.</div>
+  <div class="brand"><img src="logo.png">JOSE E. SOTO <small>· PERSONAL TRAINER</small></div>
+</section>
+
+<!-- 7 · QUÉ CAMBIA CON UN PLAN -->
+<section class="slide light" style="justify-content:center">
+  <div class="num">08 / 09</div>
+  <div class="phrase" style="margin-top:0;font-size:70px">El próximo lunes<br><span class="gold">no empieces de cero.</span></div>
+  <div class="item" style="margin-top:40px"><div class="n">1</div><div><h3>Un horario <span>que ya existe</span> en tu semana.</h3></div></div>
+  <div class="item"><div class="n">2</div><div><h3>Una versión <span>corta</span> para los días difíciles.</h3></div></div>
+  <div class="item"><div class="n">3</div><div><h3>Alguien que <span>te escribe</span> si faltás.</h3></div></div>
+  <div class="brand"><img src="logo.png">JOSE E. SOTO <small>· PERSONAL TRAINER</small></div>
+</section>
+
+<!-- 8 · CTA -->
+<section class="slide" style="padding:0">
+  <img class="photo" src="fotos/jose-cierre.jpg" style="object-position:50% 20%">
+  <div class="shade" style="background:linear-gradient(180deg,rgba(10,11,14,.1) 0%,rgba(10,11,14,.2) 30%,rgba(10,11,14,.85) 55%,rgba(10,11,14,.97) 75%)"></div>
+  <div class="over" style="text-align:center;bottom:120px">
+    <div class="phrase" style="margin-top:0;font-size:68px">¿Cuántos lunes<br><span class="gold">fueron este año?</span></div>
+    <div style="margin-top:30px"><span class="ybox" style="font-size:36px;transform:none">COMENTALO ABAJO ↓</span></div>
+    <div class="soft" style="font-size:34px;margin-top:30px">Sin juicio. Yo también voy a contar los míos.</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:30px;margin-top:40px">
+      <img src="logo.png" style="width:150px"><span style="font-size:50px;color:var(--gold)">×</span><img src="muros-logo.png" style="width:200px">
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

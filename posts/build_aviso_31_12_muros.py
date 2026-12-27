@@ -34,7 +34,7 @@ def item(y,hour,what,sub=None):
         d.text((340,y+100),sub,font=OSW(34),fill=WH,anchor="lm")
     else:
         d.text((340,y+65),what,font=ANTON(62),fill=Y,anchor="lm")
-item(830+S,"9:00","CLASE DE ZUMBA","ABIERTA AL PÚBLICO")
+item(830+S,"9:00","CLASE DE ZUMBA","CON LA PROFE GABY · ABIERTA AL PÚBLICO")
 item(1000+S,"11:00","¡BRINDIS DE FIN DE AÑO!")
 
 d.rectangle((0,1210+S,W,H),fill=K)

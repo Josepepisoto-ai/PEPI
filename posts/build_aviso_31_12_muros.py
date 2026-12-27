@@ -24,13 +24,17 @@ d.text((W//2,548+S),"ABIERTO",font=OSW(46),fill=WH,anchor="mm")
 d.text((W//2,630+S),"DE 7:00 A 13:00 HS",font=ANTON(92),fill=Y,anchor="mm")
 d.text((W//2,745+S),"SALA DE MUSCULACIÓN",font=ANTON(64),fill=K,anchor="mm")
 
-def item(y,hour,what):
+def item(y,hour,what,sub=None):
     d.rounded_rectangle((60,y,W-60,y+130),radius=22,fill=K)
     d.rounded_rectangle((60,y,300,y+130),radius=22,fill=WH)
     d.rectangle((280,y,300,y+130),fill=WH)
     d.text((180,y+65),hour,font=ANTON(76),fill=K,anchor="mm")
-    d.text((340,y+65),what,font=ANTON(62),fill=Y,anchor="lm")
-item(830+S,"9:00","CLASE ABIERTA DE ZUMBA")
+    if sub:
+        d.text((340,y+48),what,font=ANTON(58),fill=Y,anchor="lm")
+        d.text((340,y+100),sub,font=OSW(34),fill=WH,anchor="lm")
+    else:
+        d.text((340,y+65),what,font=ANTON(62),fill=Y,anchor="lm")
+item(830+S,"9:00","CLASE DE ZUMBA","ABIERTA AL PÚBLICO")
 item(1000+S,"11:00","¡BRINDIS DE FIN DE AÑO!")
 
 d.rectangle((0,1210+S,W,H),fill=K)

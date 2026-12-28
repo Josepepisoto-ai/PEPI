@@ -23,12 +23,23 @@ f=ANTON(64); t="CLASES CON LA PROFE GABY"; tw=d.textlength(t,font=f)+70
 d.rectangle((W//2-tw/2,495+S,W//2+tw/2,590+S),fill=K)
 d.text((W//2,542+S),t,font=f,fill=Y,anchor="mm")
 
+# Gaby, cut out from her photo, standing on the right of the class list
+g=Image.open(os.path.join(here,"fotos","gaby-zumba-recorte.png")).convert("RGBA"); g=g.crop(g.getbbox())
+gh=1210-615; g=g.resize((round(g.width*gh/g.height),gh),Image.LANCZOS)
+sh=Image.new("RGBA",(W,H)); sh.paste((0,0,0,90),(W-g.width-5,615+S+10),g.split()[3])
+from PIL import ImageFilter
+img=Image.alpha_composite(img,sh.filter(ImageFilter.GaussianBlur(10)))
+img.alpha_composite(g,(W-g.width-15,615+S)); d=ImageDraw.Draw(img)   # whole raised hand stays in frame
+
 def item(y,hour,what):
-    d.rounded_rectangle((60,y,W-60,y+140),radius=22,fill=K)
-    d.rounded_rectangle((60,y,320,y+140),radius=22,fill=WH)
-    d.rectangle((300,y,320,y+140),fill=WH)
-    d.text((190,y+70),hour,font=ANTON(80),fill=K,anchor="mm")
-    d.text((370,y+70),what,font=ANTON(80),fill=Y,anchor="lm")
+    x1=650
+    d.rounded_rectangle((60,y,x1,y+140),radius=22,fill=K)
+    d.rounded_rectangle((60,y,260,y+140),radius=22,fill=WH)
+    d.rectangle((240,y,260,y+140),fill=WH)
+    d.text((160,y+70),hour,font=ANTON(66),fill=K,anchor="mm")
+    f=ANTON(66)
+    while d.textlength(what,font=f)>x1-300: f=f.font_variant(size=f.size-2)
+    d.text((290,y+70),what,font=f,fill=Y,anchor="lm")
 item(640+S,"14 HS","ZUMBA")
 item(810+S,"15 HS","STRETCHING")
 item(980+S,"18 HS","PILATES MAT")

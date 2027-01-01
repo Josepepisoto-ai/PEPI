@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800;900&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0b0e; --gold:#d9b25f; --gold-l:#f1d79a; --gold-d:#9c7a35;
+    --ink:#f4efe4; --muted:#8f897d; --grey:#c9c3b6; --line:rgba(217,178,95,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#000;font-family:'Montserrat',sans-serif;color:var(--ink)}
+  .slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--bg)}
+  .slide::after{content:"";position:absolute;inset:36px;border:1.5px solid var(--line);pointer-events:none;z-index:5}
+  .gold{background:linear-gradient(180deg,var(--gold-l) 0%,var(--gold) 45%,var(--gold-d) 100%);
+        -webkit-background-clip:text;background-clip:text;color:transparent}
+  .serif{font-family:'Playfair Display',serif;font-style:italic;font-weight:700}
+  .brand{position:absolute;bottom:62px;left:84px;display:flex;align-items:center;gap:14px;z-index:6;
+         font-weight:600;font-size:22px;letter-spacing:6px;color:var(--grey)}
+  .brand img{height:52px}
+  .swipe{position:absolute;bottom:68px;right:84px;font-weight:600;font-size:22px;letter-spacing:4px;color:var(--gold);z-index:6}
+
+  /* foto a sangre con degradé abajo */
+  .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.04)}
+  .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,14,.15) 0%,rgba(10,11,14,0) 40%,rgba(10,11,14,.5) 66%,rgba(10,11,14,.95) 86%)}
+  .text{position:absolute;left:96px;right:96px;bottom:135px;z-index:4}
+  .n{font-weight:900;font-size:84px;line-height:.85;letter-spacing:-3px;margin-bottom:20px}
+  .n span{font-size:28px;letter-spacing:0;color:var(--muted);font-weight:700;margin-left:10px}
+  .t{font-weight:800;font-size:62px;line-height:1.08;letter-spacing:-1px;text-shadow:0 2px 24px rgba(0,0,0,.5)}
+  .s{margin-top:18px;font-weight:500;font-size:34px;line-height:1.35;color:var(--grey)}
+
+  /* portada: mosaico de franjas */
+  .strips{position:absolute;left:0;right:0;top:0;height:800px;display:flex;gap:6px}
+  .strips img{flex:1;min-width:0;height:100%;object-fit:cover}
+  .strips::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,14,0) 55%,var(--bg) 100%)}
+  .cover-text{position:absolute;left:96px;right:96px;top:760px;text-align:center;z-index:4}
+  .pill{display:inline-block;border:2px solid var(--gold);color:var(--gold-l);border-radius:999px;
+        padding:22px 52px;font-weight:800;font-size:40px;letter-spacing:2px;margin-top:56px}
+  .kicker{font-weight:600;font-size:26px;letter-spacing:8px;color:var(--gold);text-transform:uppercase;margin-bottom:22px}
+  .solid{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 96px;
+         background:radial-gradient(ellipse 85% 55% at 50% 45%, #1a1b21 0%, var(--bg) 72%)}
+  .big{font-weight:900;font-size:400px;line-height:.85;letter-spacing:-16px;margin-left:-16px}
+  .unit{font-weight:700;font-size:30px;letter-spacing:12px;color:var(--gold);text-transform:uppercase;margin-top:20px}
+  .lead{font-weight:500;font-size:44px;line-height:1.35;color:var(--grey);margin-top:60px;max-width:860px}
+  .lead b{color:var(--ink);font-weight:800}
+  .pt{mix-blend-mode:screen}
+  .weeks{display:flex;gap:14px;margin-top:70px}
+  .weeks div{display:flex;flex-direction:column;gap:10px}
+  .weeks i{display:block;width:62px;height:22px;border-radius:6px;background:linear-gradient(90deg,var(--gold-d),var(--gold-l))}
+  .weeks span{font-weight:600;font-size:18px;letter-spacing:2px;color:var(--muted);margin-top:6px}
+  .weeks.w16{gap:8px}
+  .weeks.w16 i{width:44px;height:18px}
+  .weeks.w16 span{font-size:16px}
+  .ok{width:100%;margin-top:50px;text-align:left}
+  .ok div{display:flex;gap:26px;align-items:center;padding:26px 0;border-bottom:2px solid rgba(217,178,95,.22);font-weight:800;font-size:54px}
+  .ok div:last-child{border-bottom:none}
+  .ok b{flex:none;width:84px;height:84px;border-radius:50%;background:linear-gradient(180deg,var(--gold-l),var(--gold));color:#141414;display:flex;align-items:center;justify-content:center;font-size:36px}
+  .zoom{position:absolute;inset:0;overflow:hidden}
+  .zoom img{width:100%;height:100%;object-fit:cover}
+  .tri{position:absolute;left:0;right:0;top:0;height:820px;display:flex;gap:6px}
+  .tri img{flex:1;min-width:0;height:100%;object-fit:cover}
+  .trifade{position:absolute;left:0;right:0;top:0;height:820px;background:linear-gradient(180deg,rgba(10,11,14,.15) 0%,rgba(10,11,14,0) 40%,var(--bg) 100%)}
+  .chips{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 6px}
+  .chip{padding:10px 22px;border-radius:999px;border:2px solid var(--gold);color:var(--gold-l);font-weight:800;font-size:24px;letter-spacing:2px;text-transform:uppercase;background:rgba(10,11,14,.55)}
+  .chip.f{background:linear-gradient(180deg,var(--gold-l),var(--gold));color:#141414;border-color:transparent}
+  .who{font-weight:900;font-size:84px;line-height:.95}
+  .who span{font-size:40px;font-weight:700;color:var(--gold);margin-left:14px;letter-spacing:1px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;width:100%;margin-top:50px}
+  .stats div{background:#15161b;border:2px solid rgba(217,178,95,.3);border-radius:22px;padding:34px 10px}
+  .stats b{display:block;font-weight:900;font-size:96px;line-height:1}
+  .stats span{display:block;margin-top:12px;font-weight:700;font-size:26px;letter-spacing:2px;color:var(--grey);text-transform:uppercase;line-height:1.3}
+  .year{font-weight:900;font-size:240px;line-height:.85;letter-spacing:-10px}
+  .arrow{font-weight:300;font-size:120px;color:var(--gold);margin:0 20px}
+  .quote{width:100%;text-align:left;margin-top:40px}
+  .quote div{padding:30px 0 30px 34px;border-left:5px solid var(--gold);margin-bottom:26px;font-weight:700;font-size:46px;line-height:1.25;background:linear-gradient(90deg,rgba(217,178,95,.08),rgba(217,178,95,0))}
+  .quote div span{display:block;font-weight:500;font-size:24px;letter-spacing:3px;color:var(--muted);margin-top:10px;text-transform:uppercase}
+  .modes{display:grid;grid-template-columns:1fr;gap:20px;width:100%;margin-top:46px;text-align:left}
+  .modes > div{display:flex;align-items:center;gap:28px;background:#15161b;border:2px solid rgba(217,178,95,.3);border-radius:22px;padding:28px 32px}
+  .modes b{flex:none;width:90px;height:90px;border-radius:50%;background:linear-gradient(180deg,var(--gold-l),var(--gold));color:#141414;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900}
+  .modes h3{font-weight:800;font-size:44px}
+  .modes p{font-weight:500;font-size:28px;color:var(--grey);margin-top:6px}
+  .say{font-weight:800;font-size:60px;line-height:1.15}
+</style>
+</head>
+<body>
+
+<!-- 1 · PORTADA -->
+<section class="slide" style="display:flex;flex-direction:column;justify-content:flex-end;padding:0 96px 170px">
+  <img class="photo" src="fotos/jose-portada.jpg" style="object-position:50% 20%">
+  <div class="shade"></div>
+  <div style="position:relative;z-index:2">
+    <div class="kicker">Cierre de año · JS Personal Trainer</div>
+    <div style="display:flex;align-items:center"><div class="year" style="color:var(--muted);font-size:150px;letter-spacing:-6px">2026</div><div class="arrow" style="font-size:90px">→</div><div class="year gold" style="font-size:150px;letter-spacing:-6px">2027</div></div>
+    <div class="t" style="font-size:60px;margin-top:24px">Un año de personas.<br><span class="gold">No de cuerpos.</span></div>
+  </div>
+  <div class="brand"><img src="logo.png">JOSE E. SOTO<span style="color:var(--muted);letter-spacing:4px;font-weight:500">&nbsp;· PERSONAL TRAINER</span></div>
+  <div class="swipe">DESLIZÁ →</div>
+</section>
+
+<!-- 2 · LO QUE CONFIRMÉ -->
+<section class="slide solid">
+  <div class="kicker">Lo que confirmé en 2026</div>
+  <div class="t" style="font-size:88px;text-shadow:none">No entreno <span style="text-decoration:line-through;text-decoration-color:var(--gold);text-decoration-thickness:8px;color:var(--muted)">cuerpos.</span></div>
+  <div style="width:110px;height:4px;background:var(--gold);margin:56px 0"></div>
+  <div class="t serif gold" style="font-size:100px;letter-spacing:0;text-shadow:none">Entreno personas.</div>
+  <div class="lead" style="margin-top:56px">Entrenador y coach ontológico:<br><b>cuerpo y mente,<br>en el mismo proceso.</b></div>
+  <div class="brand"><img src="logo.png">JOSE E. SOTO<span style="color:var(--muted);letter-spacing:4px;font-weight:500">&nbsp;· PERSONAL TRAINER</span></div>
+</section>
+
+<!-- 3 · HISTORIAS DEL AÑO -->
+<section class="slide" style="display:flex;flex-direction:column;justify-content:flex-end;padding:0 96px 170px">
+  <div class="tri">
+    <img src="fotos/flor-festejo.jpg" style="object-position:60% 25%">
+    <img src="fotos/agus-sonrisa.jpg" style="object-position:55% 35%">
+    <img src="fotos/julia-tiron.jpg" style="object-position:45% 40%">
+  </div>
+  <div class="trifade"></div>
+  <div style="position:relative;z-index:2">
+    <div class="kicker">Historias de 2026</div>
+    <div class="quote" style="margin-top:10px">
+      <div style="font-size:34px;padding:16px 0 16px 28px;margin-bottom:12px">Florencia · 5 meses<span>Más autoestima. Hoy entrenar es un hábito.</span></div>
+      <div style="font-size:34px;padding:16px 0 16px 28px;margin-bottom:12px">Agustina · más de 1 año<span>3 veces por semana. Constancia y ganas.</span></div>
+      <div style="font-size:34px;padding:16px 0 16px 28px;margin-bottom:0">Julia · 2 meses<span>Más segura. Y ahora viene con ganas.</span></div>
+    </div>
+  </div>
+  <div class="brand"><img src="logo.png">JOSE E. SOTO<span style="color:var(--muted);letter-spacing:4px;font-weight:500">&nbsp;· PERSONAL TRAINER</span></div>
+</section>
+
+<!-- 4 · LO QUE APRENDIMOS -->
+<section class="slide solid">
+  <div class="t" style="font-size:66px;text-shadow:none">Lo que aprendimos<br><span class="gold">juntos este año:</span></div>
+  <div class="quote">
+    <div>No te falta voluntad.<br>Te falta un plan.</div>
+    <div>El Plan C existe para que<br>nunca hagas cero.</div>
+    <div>La constancia no es motivación.<br>Es una decisión que se repite.</div>
+  </div>
+  <div class="brand"><img src="logo.png">JOSE E. SOTO<span style="color:var(--muted);letter-spacing:4px;font-weight:500">&nbsp;· PERSONAL TRAINER</span></div>
+</section>
+
+<!-- 5 · EL LUNES -->
+<section class="slide solid">
+  <div class="kicker">Para 2027</div>
+  <div class="say">No digas<br><span class="ybox" style="display:inline-block;background:#f5d000;color:#141414;padding:6px 22px;border-radius:10px;font-size:64px;margin-top:20px;white-space:nowrap;text-decoration:line-through;text-decoration-thickness:6px">"EL LUNES EMPIEZO"</span></div>
+  <div style="width:110px;height:4px;background:var(--gold);margin:60px 0"></div>
+  <div class="say">Decí<br><span class="gold" style="font-size:80px">"empiezo<br>con un plan".</span></div>
+  <div class="brand"><img src="logo.png">JOSE E. SOTO<span style="color:var(--muted);letter-spacing:4px;font-weight:500">&nbsp;· PERSONAL TRAINER</span></div>
+</section>
+
+<!-- 6 · CÓMO ENTRENAR CONMIGO -->
+<section class="slide solid">
+  <div class="t" style="font-size:66px;text-shadow:none">Cómo entrenar<br><span class="gold">conmigo en 2027:</span></div>
+  <div class="modes">
+    <div><b>1</b><div><h3>Presencial</h3><p>En Muros Gym Fitness, con corrección en vivo.</p></div></div>
+    <div><b>2</b><div><h3>Online</h3><p>Para agendas que cambian todas las semanas.</p></div></div>
+    <div><b>3</b><div><h3>Plan día a día</h3><p>Moverte y comer mejor en la vida que ya tenés.</p></div></div>
+  </div>
+  <div class="brand"><img src="logo.png">JOSE E. SOTO<span style="color:var(--muted);letter-spacing:4px;font-weight:500">&nbsp;· PERSONAL TRAINER</span></div>
+</section>
+
+<!-- 7 · QUÉ INCLUYE -->
+<section class="slide solid">
+  <div class="kicker">En todas las modalidades</div>
+  <div class="ok" style="margin-top:20px">
+    <div><b>✓</b>Entrevista inicial: 7 preguntas</div>
+    <div><b>✓</b>Rutina con plan A, B y C</div>
+    <div><b>✓</b>Plan de comidas para tus horarios</div>
+    <div><b>✓</b>Seguimiento semana a semana</div>
+  </div>
+  <div class="t serif gold" style="font-size:84px;letter-spacing:0;text-shadow:none;margin-top:50px">No te suelto.</div>
+  <div class="brand"><img src="logo.png">JOSE E. SOTO<span style="color:var(--muted);letter-spacing:4px;font-weight:500">&nbsp;· PERSONAL TRAINER</span></div>
+</section>
+
+<!-- 8 · GRACIAS -->
+<section class="slide" style="display:flex;flex-direction:column;justify-content:flex-end;padding:0 96px 170px">
+  <img class="photo" src="fotos/flor-festejo.jpg" style="object-position:50% 20%">
+  <div class="shade"></div>
+  <div style="position:relative;z-index:2">
+    <div class="kicker">Gracias</div>
+    <div class="t" style="font-size:66px">A cada persona que confió<br><span class="gold">en 2026.</span></div>
+    <div class="s">Y a Muros Gym Fitness, por ser casa de cada entrenamiento.</div>
+  </div>
+  <div class="brand"><img src="logo.png">JOSE E. SOTO<span style="color:var(--muted);letter-spacing:4px;font-weight:500">&nbsp;· PERSONAL TRAINER</span></div>
+</section>
+
+<!-- 9 · CTA -->
+<section class="slide" style="display:flex;flex-direction:column;justify-content:flex-end;padding:0 96px 130px;text-align:center;align-items:center">
+  <img class="photo" src="fotos/jose-cierre.jpg" style="object-position:50% 20%">
+  <div class="shade" style="background:linear-gradient(180deg,rgba(10,11,14,.1) 0%,rgba(10,11,14,.25) 30%,rgba(10,11,14,.88) 55%,rgba(10,11,14,.97) 75%)"></div>
+  <div style="position:relative;z-index:2;width:100%">
+    <div class="t" style="font-size:70px">¿Tu 2027 empieza<br><span class="gold">con un plan?</span></div>
+    <div class="pill">ESCRIBIME "2027"</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:30px;margin-top:44px">
+      <img src="logo.png" style="width:140px"><span style="font-size:50px;color:var(--gold)">×</span><img src="muros-logo.png" style="width:200px">
+    </div>
+    <div style="margin-top:26px;font-weight:700;font-size:24px;letter-spacing:6px;color:var(--grey)">¡FELIZ 2027!</div>
+  </div>
+</section>
+
+</body>
+</html>

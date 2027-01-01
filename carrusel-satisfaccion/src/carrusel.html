@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800;900&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0b0e; --gold:#d9b25f; --gold-l:#f1d79a; --gold-d:#9c7a35;
+    --ink:#f4efe4; --muted:#8f897d; --grey:#c9c3b6; --line:rgba(217,178,95,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#000;font-family:'Montserrat',sans-serif;color:var(--ink)}
+  .slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--bg)}
+  .slide::after{content:"";position:absolute;inset:36px;border:1.5px solid var(--line);pointer-events:none;z-index:5}
+  .gold{background:linear-gradient(180deg,var(--gold-l) 0%,var(--gold) 45%,var(--gold-d) 100%);
+        -webkit-background-clip:text;background-clip:text;color:transparent}
+  .serif{font-family:'Playfair Display',serif;font-style:italic;font-weight:700}
+  .brand{position:absolute;bottom:62px;left:84px;display:flex;align-items:center;gap:14px;z-index:6;
+         font-weight:600;font-size:22px;letter-spacing:6px;color:var(--grey)}
+  .brand img{height:52px}
+  .swipe{position:absolute;bottom:68px;right:84px;font-weight:600;font-size:22px;letter-spacing:4px;color:var(--gold);z-index:6}
+
+  /* foto a sangre con degradé abajo */
+  .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.04)}
+  .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,14,.15) 0%,rgba(10,11,14,0) 40%,rgba(10,11,14,.5) 66%,rgba(10,11,14,.95) 86%)}
+  .text{position:absolute;left:96px;right:96px;bottom:135px;z-index:4}
+  .n{font-weight:900;font-size:84px;line-height:.85;letter-spacing:-3px;margin-bottom:20px}
+  .n span{font-size:28px;letter-spacing:0;color:var(--muted);font-weight:700;margin-left:10px}
+  .t{font-weight:800;font-size:62px;line-height:1.08;letter-spacing:-1px;text-shadow:0 2px 24px rgba(0,0,0,.5)}
+  .s{margin-top:18px;font-weight:500;font-size:34px;line-height:1.35;color:var(--grey)}
+
+  /* portada: mosaico de franjas */
+  .strips{position:absolute;left:0;right:0;top:0;height:800px;display:flex;gap:6px}
+  .strips img{flex:1;min-width:0;height:100%;object-fit:cover}
+  .strips::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,14,0) 55%,var(--bg) 100%)}
+  .cover-text{position:absolute;left:96px;right:96px;top:760px;text-align:center;z-index:4}
+  .pill{display:inline-block;border:2px solid var(--gold);color:var(--gold-l);border-radius:999px;
+        padding:22px 52px;font-weight:800;font-size:40px;letter-spacing:2px;margin-top:56px}
+  .kicker{font-weight:600;font-size:26px;letter-spacing:8px;color:var(--gold);text-transform:uppercase;margin-bottom:22px}
+  .solid{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 96px;
+         background:radial-gradient(ellipse 85% 55% at 50% 45%, #1a1b21 0%, var(--bg) 72%)}
+  .big{font-weight:900;font-size:400px;line-height:.85;letter-spacing:-16px;margin-left:-16px}
+  .unit{font-weight:700;font-size:30px;letter-spacing:12px;color:var(--gold);text-transform:uppercase;margin-top:20px}
+  .lead{font-weight:500;font-size:44px;line-height:1.35;color:var(--grey);margin-top:60px;max-width:860px}
+  .lead b{color:var(--ink);font-weight:800}
+  .pt{mix-blend-mode:screen}
+  .weeks{display:flex;gap:14px;margin-top:70px}
+  .weeks div{display:flex;flex-direction:column;gap:10px}
+  .weeks i{display:block;width:62px;height:22px;border-radius:6px;background:linear-gradient(90deg,var(--gold-d),var(--gold-l))}
+  .weeks span{font-weight:600;font-size:18px;letter-spacing:2px;color:var(--muted);margin-top:6px}
+  .weeks.w16{gap:8px}
+  .weeks.w16 i{width:44px;height:18px}
+  .weeks.w16 span{font-size:16px}
+  .ok{width:100%;margin-top:50px;text-align:left}
+  .ok div{display:flex;gap:26px;align-items:center;padding:26px 0;border-bottom:2px solid rgba(217,178,95,.22);font-weight:800;font-size:54px}
+  .ok div:last-child{border-bottom:none}
+  .ok b{flex:none;width:84px;height:84px;border-radius:50%;background:linear-gradient(180deg,var(--gold-l),var(--gold));color:#141414;display:flex;align-items:center;justify-content:center;font-size:36px}
+  .zoom{position:absolute;inset:0;overflow:hidden}
+  .zoom img{width:100%;height:100%;object-fit:cover}
+  .tri{position:absolute;left:0;right:0;top:0;height:820px;display:flex;gap:6px}
+  .tri img{flex:1;min-width:0;height:100%;object-fit:cover}
+  .trifade{position:absolute;left:0;right:0;top:0;height:820px;background:linear-gradient(180deg,rgba(10,11,14,.15) 0%,rgba(10,11,14,0) 40%,var(--bg) 100%)}
+  .chips{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 6px}
+  .chip{padding:10px 22px;border-radius:999px;border:2px solid var(--gold);color:var(--gold-l);font-weight:800;font-size:24px;letter-spacing:2px;text-transform:uppercase;background:rgba(10,11,14,.55)}
+  .chip.f{background:linear-gradient(180deg,var(--gold-l),var(--gold));color:#141414;border-color:transparent}
+  .who{font-weight:900;font-size:84px;line-height:.95}
+  .who span{font-size:40px;font-weight:700;color:var(--gold);margin-left:14px;letter-spacing:1px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;width:100%;margin-top:50px}
+  .stats div{background:#15161b;border:2px solid rgba(217,178,95,.3);border-radius:22px;padding:34px 10px}
+  .stats b{display:block;font-weight:900;font-size:96px;line-height:1}
+  .stats span{display:block;margin-top:12px;font-weight:700;font-size:26px;letter-spacing:2px;color:var(--grey);text-transform:uppercase;line-height:1.3}
+</style>
+</head>
+<body>
+
+<!-- 1 · PORTADA -->
+<section class="slide" style="display:flex;flex-direction:column;justify-content:flex-end;padding:0 96px 170px">
+  <div class="tri">
+    <img src="fotos/flor-festejo.jpg" style="object-position:60% 25%">
+    <img src="fotos/agus-sonrisa.jpg" style="object-position:55% 35%">
+    <img src="fotos/julia-tiron.jpg" style="object-position:45% 40%">
+  </div>
+  <div class="trifade"></div>
+  <div style="position:relative;z-index:2">
+    <div class="kicker">Entrenamiento personalizado</div>
+    <div class="t" style="font-size:80px">Lo que cambió<br><span class="gold">en mis alumnas.</span></div>
+    <div class="s">Tres historias. Tres objetivos distintos. Un mismo método.</div>
+  </div>
+  <div class="brand"><img src="logo.png">JS</div>
+  <div class="swipe">DESLIZÁ →</div>
+</section>
+
+<!-- 2 · NÚMEROS -->
+<section class="slide solid">
+  <div class="kicker">En números</div>
+  <div class="t" style="font-size:66px;text-shadow:none">Ninguna empezó igual.<br><span class="gold">Ninguna entrena igual.</span></div>
+  <div class="stats">
+    <div><b class="gold">3</b><span>alumnas,<br>3 planes</span></div>
+    <div><b class="gold">3</b><span>veces por<br>semana</span></div>
+    <div><b class="gold">+1</b><span>año la más<br>constante</span></div>
+  </div>
+  <div class="lead" style="margin-top:50px">Y las tres <b>siguen viniendo.<br>Con ganas.</b></div>
+  <div class="brand"><img src="logo.png">JS</div>
+</section>
+
+<!-- 3 · FLORENCIA -->
+<section class="slide">
+  <img class="photo" src="fotos/flor-frente.jpg" style="object-position:50% 25%">
+  <div class="shade"></div>
+  <div class="text">
+    <div class="who">Florencia<span>· 5 meses</span></div>
+    <div class="chips"><div class="chip f">Autoestima</div><div class="chip ">Contenta</div><div class="chip ">Hábito</div></div>
+    <div class="t" style="font-size:54px;margin-top:18px">La actividad física dejó de ser una obligación.</div>
+    <div class="s">Hoy entrena porque quiere, no porque tiene que.</div>
+  </div>
+  <div class="brand"><img src="logo.png">JS</div>
+</section>
+
+<!-- 4 · AGUSTINA -->
+<section class="slide">
+  <img class="photo" src="fotos/agus-sonrisa.jpg" style="object-position:55% 30%">
+  <div class="shade"></div>
+  <div class="text">
+    <div class="who">Agustina<span>· +1 año</span></div>
+    <div class="chips"><div class="chip f">3 veces por semana</div><div class="chip ">Constancia</div><div class="chip ">Ganas</div></div>
+    <div class="t" style="font-size:54px;margin-top:18px">Más de 150 veces dijo “voy”.</div>
+    <div class="s">Las ganas no se esperan: se entrenan.</div>
+  </div>
+  <div class="brand"><img src="logo.png">JS</div>
+</section>
+
+<!-- 5 · JULIA -->
+<section class="slide">
+  <img class="photo" src="fotos/julia-remo.jpg" style="object-position:40% 35%">
+  <div class="shade"></div>
+  <div class="text">
+    <div class="who">Julia<span>· 2 meses</span></div>
+    <div class="chips"><div class="chip f">Más segura</div><div class="chip ">Composición corporal</div><div class="chip ">Ganas</div></div>
+    <div class="t" style="font-size:54px;margin-top:18px">Se siente más segura con su personalidad.</div>
+    <div class="s">Y cambió su composición corporal. Pero eso no es lo más importante.</div>
+  </div>
+  <div class="brand"><img src="logo.png">JS</div>
+</section>
+
+<!-- 6 · EN COMÚN -->
+<section class="slide solid">
+  <style>.ok div{font-size:46px !important}</style><div class="t" style="font-size:70px;text-shadow:none">Lo que tienen<br><span class="gold">en común:</span></div>
+  <div class="ok">
+    <div><b>✓</b>Un plan hecho para su vida</div>
+    <div><b>✓</b>Alguien que las acompaña</div>
+    <div><b>✓</b>Más seguridad en sí mismas</div>
+    <div><b>✓</b>Ganas de volver</div>
+  </div>
+  <div class="brand"><img src="logo.png">JS</div>
+</section>
+
+<!-- 7 · SATISFACCIÓN -->
+<section class="slide" style="display:flex;flex-direction:column;justify-content:flex-end;padding:0 96px 170px">
+  <img class="photo" src="fotos/flor-festejo.jpg" style="object-position:50% 20%">
+  <div class="shade"></div>
+  <div style="position:relative;z-index:2">
+    <div class="kicker">La mejor medida</div>
+    <div class="t" style="font-size:66px">No es la balanza.<br><span class="gold">Es que vuelvan contentas.</span></div>
+    <div class="s">Eso es lo que más satisfacción me da de cada clase personalizada.</div>
+  </div>
+  <div class="brand"><img src="logo.png">JS</div>
+</section>
+
+<!-- 8 · LEMA -->
+<section class="slide solid">
+  <div class="t" style="font-size:88px;text-shadow:none">No entreno <span style="text-decoration:line-through;text-decoration-color:var(--gold);text-decoration-thickness:8px;color:var(--muted)">cuerpos.</span></div>
+  <div style="width:110px;height:4px;background:var(--gold);margin:60px 0"></div>
+  <div class="t serif gold" style="font-size:100px;letter-spacing:0;text-shadow:none">Entreno personas.</div>
+  <div class="brand"><img src="logo.png">JS</div>
+</section>
+
+<!-- 9 · CIERRE -->
+<section class="slide solid">
+  <img class="pt" src="logo-pt.png" style="width:420px;margin-bottom:50px">
+  <div class="t" style="font-size:66px;text-shadow:none">¿Querés ser<br><span class="gold">la próxima historia?</span></div>
+  <div class="s" style="margin-top:30px;font-size:38px">Clases personalizadas, a tu medida.</div>
+  <div class="pill">ESCRIBIME "EMPIEZO"</div>
+</section>
+
+</body>
+</html>
